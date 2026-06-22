@@ -1,0 +1,10 @@
+[project]
+name = "fetch-mail"
+version = "0.1.0"
+description = "Fetch QQ mail, download PDF attachments, decrypt and read content"
+requires-python = ">=3.13, <3.14"
+dependencies = [
+    "pikepdf>=9",
+    "PyMuPDF>=1.25",
+    "rich>=15.0.0",
+]
