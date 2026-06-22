@@ -1,14 +1,12 @@
 from __future__ import annotations
 
-import pikepdf
 import fitz  # PyMuPDF
 
 
 def decrypt_and_extract(pdf_path: str, password: str) -> str:
-    if password:
-        pikepdf.open(pdf_path, password=password).close()
-
     doc = fitz.open(pdf_path)
+    if doc.is_encrypted and password:
+        doc.authenticate(password)
     try:
         text_parts = []
         for page in doc:
